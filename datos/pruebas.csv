@@ -1,0 +1,9 @@
+id,tipo,prueba,categoria_esperada,pieza_esperada
+1,Normal,Como se elabora esta catrina de barro y que materiales usan,elaboracion_materiales,catrina_tradicional
+2,Normal,Cual es la historia y significado cultural de la catrina garbancera,historia_significado,catrina_garbancera
+3,Normal,Como debo curar y lavar mi olla punteada antes de cocinar,uso_cuidado,olla_punteada
+4,Limite,punteado plato,elaboracion_materiales,plato_punteado
+5,Limite,jarro,uso_cuidado,jarro_capula
+6,Error,,error_entrada_vacia,ninguna
+7,Error,1234567890 ???,uso_cuidado,ninguna
+8,Sorpresa,Quiero llevar una cazuela de recuerdo en avion como la cuido,uso_cuidado,cazuela_barro
