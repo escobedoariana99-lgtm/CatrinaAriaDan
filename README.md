@@ -34,7 +34,13 @@ Todos los datos residen en la carpeta `datos/` y fueron limpiados y estandarizad
 2. **Submódulo 2 — Procesamiento de Lenguaje Natural (`S2`):** Permite capturar consultas por voz (`st.audio_input` / `.wav` con `SpeechRecognition`) o texto escrito, normaliza la entrada, tokeniza el texto y detecta menciones o sinónimos de las piezas artesanales (`PIEZAS`).
 3. **Submódulo 3 — Visión Artificial (`S3`):** Procesa fotografías subidas por el usuario (`Pillow` + `NumPy`), calcula su histograma de color RGB normalizado y obtiene la similitud coseno contra las imágenes de referencia en `datos/piezas_ejemplo/` para identificar la artesanía.
 
-- **Métricas de desempeño:** La partición 75%-25% documentada sobre `consultas.csv` alcanza **66.7% de exactitud**. Los **10 de 10** casos funcionales de `datos/pruebas.csv` pasaron al probar la interfaz con Streamlit AppTest.
+- **Métricas de desempeño reproducibles:** `scripts/validar_entrega.py` usa una partición estratificada 75/25 y `random_state=42`; alcanza **66.7% (16/24)** en las consultas reservadas. Los **10 de 10** casos funcionales de `datos/pruebas.csv` pasaron con Streamlit AppTest. Las **18 de 18** imágenes de referencia coinciden con la categoría de su propia carpeta en una prueba de humo local; esto valida la ruta con las referencias conocidas, no la generalización a fotografías nuevas.
+
+Reproduce la partición y la comprobación de imágenes con:
+
+```bash
+python scripts/validar_entrega.py
+```
 
 ---
 

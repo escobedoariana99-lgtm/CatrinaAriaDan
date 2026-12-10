@@ -1,7 +1,5 @@
-import os
 import io
 import re
-import numpy as np
 import pandas as pd
 import streamlit as st
 from PIL import Image
@@ -9,6 +7,7 @@ import speech_recognition as sr
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.naive_bayes import MultinomialNB
 from sklearn.pipeline import make_pipeline
+from vision import clasificar_imagen_artesania
 
 st.set_page_config(page_title="Catrina IA - Capula", page_icon="💀", layout="wide")
 
@@ -74,36 +73,6 @@ def detectar_pieza_en_texto(texto: str):
         if re.search(rf"\b{re.escape(palabra)}\b", texto_limpio)
     ]
     return max(coincidencias)[1] if coincidencias else None
-
-def extraer_histograma(imagen: Image.Image) -> np.ndarray:
-    img_rgb = imagen.convert("RGB").resize((128, 128))
-    hist = np.array(img_rgb.histogram(), dtype=np.float32)
-    norma = np.linalg.norm(hist)
-    return hist / norma if norma > 0 else hist
-
-def clasificar_imagen_artesania(imagen_subida: Image.Image, carpeta_base="datos/piezas_ejemplo"):
-    if not os.path.exists(carpeta_base):
-        return None, 0.0
-    hist_consulta = extraer_histograma(imagen_subida)
-    mejor_pieza = None
-    mejor_similitud = -1.0
-
-    for pieza in PIEZAS.keys():
-        ruta_pieza = os.path.join(carpeta_base, pieza)
-        if not os.path.isdir(ruta_pieza):
-            continue
-        archivos = [f for f in os.listdir(ruta_pieza) if f.lower().endswith((".png", ".jpg", ".jpeg"))]
-        for archivo in archivos:
-            try:
-                ref_img = Image.open(os.path.join(ruta_pieza, archivo))
-                hist_ref = extraer_histograma(ref_img)
-                similitud = float(np.dot(hist_consulta, hist_ref))
-                if similitud > mejor_similitud:
-                    mejor_similitud = similitud
-                    mejor_pieza = pieza
-            except Exception:
-                continue
-    return mejor_pieza, mejor_similitud
 
 catalogo_df = cargar_catalogo()
 modelo_texto, total_ejemplos = entrenar_modelo_texto()
