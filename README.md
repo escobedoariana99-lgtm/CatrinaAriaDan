@@ -23,7 +23,7 @@ Todos los datos residen en la carpeta `datos/` y fueron limpiados y estandarizad
 | :--- | :--- | :--- | :--- | :--- |
 | `datos/consultas.csv` | `consulta`, `categoria` | 96 preguntas de visitantes (32 por clase) para entrenar el clasificador de intenciones. | `"como se elabora esta catrina de barro"`, `elaboracion_materiales` | Registros realistas creados por el equipo basados en consultas reales en talleres. |
 | `datos/piezas.csv` | `pieza`, `nombre_mostrar`, `descripcion`, `materiales_tecnica`, `significado_cultural`, `cuidado_uso` | Catálogo estructurado de 6 artesanías emblemáticas de Capula. | `olla_punteada`, `"Olla Punteada de Capula"`, ... | Observación propia y documentación cultural de Capula. |
-| `datos/pruebas.csv` | `id`, `tipo`, `prueba`, `categoria_esperada`, `pieza_esperada` | 8 casos de prueba escritos antes de ejecutar (Normal, Límite, Error y Sorpresa). | `1`, `Normal`, `"Como se elabora..."`, `elaboracion_materiales`, `catrina_tradicional` | Diseñados por el equipo para validación funcional. |
+| `datos/pruebas.csv` | `id`, `tipo`, `prueba`, `categoria_esperada`, `pieza_esperada` | 10 casos de prueba (Normal, Límite, Error y Sorpresa). | `1`, `Normal`, `"Como se elabora..."`, `elaboracion_materiales`, `catrina_tradicional` | Diseñados por el equipo para validación funcional. |
 | `datos/piezas_ejemplo/` | 6 carpetas (`catrina_tradicional`, `catrina_garbancera`, `olla_punteada`, `cazuela_barro`, `plato_punteado`, `jarro_capula`) | 3 imágenes de referencia (`.png`) por cada artesanía (18 en total) para comparación visual. | `olla_punteada/olla_punteada_1.png` | Muestras de referencia cromática del prototipo MVP. |
 
 ---
@@ -34,7 +34,7 @@ Todos los datos residen en la carpeta `datos/` y fueron limpiados y estandarizad
 2. **Submódulo 2 — Procesamiento de Lenguaje Natural (`S2`):** Permite capturar consultas por voz (`st.audio_input` / `.wav` con `SpeechRecognition`) o texto escrito, normaliza la entrada, tokeniza el texto y detecta menciones o sinónimos de las piezas artesanales (`PIEZAS`).
 3. **Submódulo 3 — Visión Artificial (`S3`):** Procesa fotografías subidas por el usuario (`Pillow` + `NumPy`), calcula su histograma de color RGB normalizado y obtiene la similitud coseno contra las imágenes de referencia en `datos/piezas_ejemplo/` para identificar la artesanía.
 
-- **Métrica de desempeño:** En validación cruzada / división 75%-25% sobre `consultas.csv`, el clasificador de texto alcanza **66.7% de exactitud**, y aprueba **8 de 8 casos (100%)** en la matriz de pruebas funcionales.
+- **Métricas de desempeño:** La partición 75%-25% documentada sobre `consultas.csv` alcanza **66.7% de exactitud**. Los **10 de 10** casos funcionales de `datos/pruebas.csv` pasaron al probar la interfaz con Streamlit AppTest.
 
 ---
 
@@ -43,8 +43,8 @@ Todos los datos residen en la carpeta `datos/` y fueron limpiados y estandarizad
 Clona el repositorio, entra a la carpeta del proyecto e instala las dependencias oficiales:
 
 ```bash
-git clone <URL-DE-TU-REPOSITORIO>
-cd catrina-ia-338
+git clone https://github.com/escobedoariana99-lgtm/CatrinaAriaDan.git
+cd CatrinaAriaDan
 pip install -r requirements.txt
 ```
 
@@ -64,7 +64,8 @@ La aplicación se abrirá automáticamente en tu navegador en `http://localhost:
 
 ## Enlace de la app
 
-- **URL publicada en Streamlit Community Cloud:** `https://catrina-ia-338.streamlit.app` *(Actualizar con el enlace generado al hacer Deploy desde `share.streamlit.io` en la rama `main`)*.
+- **URL publicada en Streamlit Community Cloud:** https://catrinaariadan-bjnwsgpxj3flqyrhc9jeca.streamlit.app/
+- **Repositorio público en GitHub:** https://github.com/escobedoariana99-lgtm/CatrinaAriaDan (rama `main`, archivo `app.py`).
 - **Plan B (evidencia offline):** La carpeta `datos/piezas_ejemplo/` y los archivos CSV permiten ejecutar la demostración completa de forma local sin depender de servicios externos.
 
 ---
@@ -83,6 +84,8 @@ Resultados obtenidos al ejecutar la matriz `datos/pruebas.csv` (Etapa 5):
 | 6 | Error | `""` (entrada vacía) | Aviso controlado (`st.error`) sin caída del sistema | Mensaje: *"Por favor escribe una pregunta válida"* | ✅ Sí |
 | 7 | Error | `"1234567890 ???"` (caracteres sin sentido / sin pieza) | Clasificación por defecto + aviso de pieza no identificada | Aviso: *"No se mencionó una pieza específica..."* | ✅ Sí |
 | 8 | Sorpresa | `"Quiero llevar una cazuela de recuerdo en avion como la cuido"` | Cat: `uso_cuidado` · Pieza: `cazuela_barro` | Cat: `uso_cuidado` · Pieza: `cazuela_barro` | ✅ Sí |
+| 9 | Normal | `"Que materiales se usan para decorar el plato punteado de Capula"` | Cat: `elaboracion_materiales` · Pieza: `plato_punteado` | Cat: `elaboracion_materiales` · Pieza: `plato_punteado` | ✅ Sí |
+| 10 | Normal | `"Como cuidar un jarro de Capula para servir atole"` | Cat: `uso_cuidado` · Pieza: `jarro_capula` | Cat: `uso_cuidado` · Pieza: `jarro_capula` | ✅ Sí |
 
 ---
 
@@ -98,5 +101,5 @@ Resultados obtenidos al ejecutar la matriz `datos/pruebas.csv` (Etapa 5):
 
 | Integrante | Rol y aportaciones principales |
 | :--- | :--- |
-| **1. Daneli** | Documentación cultural de Capula, construcción y limpieza de `datos/consultas.csv` y `datos/piezas.csv`, entrenamiento y validación del modelo de Lenguaje Natural y Machine Learning (S1/S2), redacción de bitácora y documentación. |
-| **2. Ariana** | Arquitectura e interfaz web en Streamlit (`app.py`), implementación del módulo de Visión Artificial (S3) y galería de referencia (`datos/piezas_ejemplo/`), diseño y ejecución de la tabla de pruebas (`datos/pruebas.csv`) y configuración para despliegue en GitHub / Streamlit Cloud. |
+| **1. Ariana** | Arquitectura e interfaz web en Streamlit (`app.py`), implementación del módulo de Visión Artificial (S3) y galería de referencia (`datos/piezas_ejemplo/`), diseño y ejecución de la tabla de pruebas (`datos/pruebas.csv`) y configuración para despliegue en GitHub / Streamlit Cloud. |
+| **2. Daneli** | Documentación cultural de Capula, construcción y limpieza de `datos/consultas.csv` y `datos/piezas.csv`, entrenamiento y validación del modelo de Lenguaje Natural y Machine Learning (S1/S2), redacción de bitácora y documentación. |

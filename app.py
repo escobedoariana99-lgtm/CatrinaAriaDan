@@ -18,7 +18,7 @@ st.markdown(
     """
     **Asistente interactivo inteligente** para difundir el patrimonio artesanal, las técnicas de alfarería 
     y la identidad cultural de **Capula, Michoacán**.  
-    *CECyTEM Plantel 33 Capula · Módulo II · Grupo 338 · Equipo: Daneli y Ariana*
+    *CECyTEM Plantel 33 Capula · Módulo II · Grupo 338 · Equipo: Ariana y Daneli*
     """
 )
 

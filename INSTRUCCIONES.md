@@ -9,5 +9,5 @@ Este repositorio adapta la estructura del cascarón del Módulo II (Grupo 338) a
    - `datos/piezas.csv` (columna `pieza`)
    - Diccionario `PIEZAS` en `app.py`
    - Subcarpetas dentro de `datos/piezas_ejemplo/` con 3 imágenes cada una: `catrina_tradicional`, `catrina_garbancera`, `olla_punteada`, `cazuela_barro`, `plato_punteado`, `jarro_capula`.
-5. **Pruebas (`datos/pruebas.csv`):** Incluye 8 casos documentados (normales, límite, error y sorpresa).
+5. **Pruebas (`datos/pruebas.csv`):** Incluye 10 casos documentados (normales, límite, error y sorpresa).
 6. **Publicación en Streamlit Community Cloud:** Conectar este repositorio en `share.streamlit.io` apuntando a la rama `main` y archivo `app.py`.

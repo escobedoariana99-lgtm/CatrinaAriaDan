@@ -7,3 +7,5 @@ id,tipo,prueba,categoria_esperada,pieza_esperada
 6,Error,,error_entrada_vacia,ninguna
 7,Error,1234567890 ???,uso_cuidado,ninguna
 8,Sorpresa,Quiero llevar una cazuela de recuerdo en avion como la cuido,uso_cuidado,cazuela_barro
+9,Normal,Que materiales se usan para decorar el plato punteado de Capula,elaboracion_materiales,plato_punteado
+10,Normal,Como cuidar un jarro de Capula para servir atole,uso_cuidado,jarro_capula

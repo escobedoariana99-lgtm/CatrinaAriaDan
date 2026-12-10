@@ -22,7 +22,7 @@
 - **Siguiente paso:** Ejecutar la tabla de pruebas de 8 casos y documentar resultados.
 
 ## Sesión 4 — Lunes 7 y Martes 8 de diciembre de 2026
-- **Avanzamos:** Ejecución de los 8 casos de prueba (`datos/pruebas.csv`), redacción completa de `README.md`, `INSTRUCCIONES.md` y `datos/README_datos.md`. Congelamiento del código y preparación de demo de 5 minutos.
+- **Avanzamos:** Ejecución y ampliación de la matriz a 10 casos de prueba (`datos/pruebas.csv`), redacción de `README.md`, `INSTRUCCIONES.md` y `datos/README_datos.md`. Preparación del guion de demo de 5 minutos.
 - **Roles hoy:** Programa: Daneli | Registra: Ariana | Prueba: Daneli y Ariana
 - **Se atascó:** Ajustar la explicación de limitaciones del clasificador visual por color para la presentación en vivo.
 - **Commit(s) del día:** `Completa tabla de pruebas, README final y documentacion de datos`

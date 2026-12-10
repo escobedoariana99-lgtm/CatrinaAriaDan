@@ -2,8 +2,8 @@
 
 - **Equipo:** Catrina IA — Grupo 338
 - **Integrantes y roles:**
-  1. **Daneli** — Líder de Datos, Catalogación Cultural y Procesamiento de Lenguaje Natural (S2)
-  2. **Ariana** — Desarrollo de Aplicación Streamlit, Visión Artificial (S3) y Pruebas de Calidad
+  1. **Ariana** — Desarrollo de Aplicación Streamlit, Visión Artificial (S3) y Pruebas de Calidad
+  2. **Daneli** — Líder de Datos, Catalogación Cultural y Procesamiento de Lenguaje Natural (S1/S2)
 - **Proyecto elegido:** Catrina IA
 - **Problema (la frase completa):**
   > "Nuestro sistema ayuda a **los visitantes, turistas y estudiantes que visitan Capula** a **identificar artesanías tradicionales y conocer su elaboración, materiales y significado cultural**, a partir de **fotografías de las piezas, preguntas en lenguaje natural (texto o voz) y un catálogo digital documentado**, entregando **una ficha interactiva con la identificación de la pieza y una explicación personalizada**, porque hoy esa tarea se hace **únicamente preguntando de forma presencial cuando los talleres están abiertos o leyendo etiquetas breves sin contexto ni interacción**."
