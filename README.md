@@ -36,11 +36,13 @@ Todos los datos residen en la carpeta `datos/` y fueron limpiados y estandarizad
 
 - **Métricas de desempeño reproducibles:** `scripts/validar_entrega.py` usa una partición estratificada 75/25 y `random_state=42`; alcanza **66.7% (16/24)** en las consultas reservadas. Los **10 de 10** casos funcionales de `datos/pruebas.csv` pasaron con Streamlit AppTest. Las **18 de 18** imágenes de referencia coinciden con la categoría de su propia carpeta en una prueba de humo local; esto valida la ruta con las referencias conocidas, no la generalización a fotografías nuevas.
 
-Reproduce la partición y la comprobación de imágenes con:
+Reproduce la partición, la comprobación de imágenes y la matriz de interfaz con:
 
 ```bash
 python scripts/validar_entrega.py
 ```
+
+El script comprueba los 10 casos con Streamlit AppTest y las 18 imágenes de referencia con la función visual del proyecto.
 
 ---
 
